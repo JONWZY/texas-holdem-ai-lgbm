@@ -11,7 +11,7 @@ Agente autónomo para **Texas Hold'em No-Limit (3-Max y Heads-Up 1v1)** basado e
 El entrenamiento de agentes en póker presenta dos desafíos estructurales: **observabilidad parcial (información imperfecta)** y **alta varianza estocástica**:
 
 * **Mitigación del sesgo por resultados (*Result-Oriented Bias*):** Entrenar un modelo directamente a partir de la ganancia o pérdida final de una mano induce políticas subóptimas, penalizando decisiones con expectativa matemática positiva tras un *bad beat* y reforzando jugadas negativas que ganaron por varianza en el *board*.
-* **Etiquetado mediante *Rollouts* Contrafactuales (EV):** Durante la generación del conjunto de entrenamiento (`2,500` manos simuladas, `7,569` estados de decisión), el motor clona el estado exacto de la partida (`copy.deepcopy`) y ejecuta $K = 5$ simulaciones completas hasta el *showdown* para cada acción legal dentro del espacio discretizado $\mathcal{A} = \{0: \text{Fold},\ 1: \text{Check/Call},\ 2: \text{Raise } 65\%\text{ Pot},\ 3: \text{Overbet } 105\%\text{ Pot / All-In}\}$.
+* **Etiquetado mediante *Rollouts* Contrafactuales (EV):** Durante la generación del conjunto de entrenamiento (`2,500` manos simuladas, `7,569` estados de decisión), el motor clona el estado exacto de la partida (`copy.deepcopy`) y ejecuta $K = 5$ simulaciones completas hasta el *showdown* para cada acción legal dentro del espacio discretizado `A = {0: Fold, 1: Check/Call, 2: Raise 65% Pot, 3: Overbet 105% Pot / All-In}`.
 * **Penalización de varianza y ponderación por margen:** Se aplica una penalización de regularización de `0.12 BB` sobre acciones agresivas ($a \in \{2, 3\}$) para exigir una ventaja neta antes de inflar el bote, y se asigna a cada muestra un peso $w_i \in [1.0, 4.0]$ proporcional al diferencial de EV entre la acción óptima y la segunda mejor alternativa.
 
 ---
@@ -33,7 +33,7 @@ El entrenamiento de agentes en póker presenta dos desafíos estructurales: **ob
 * **Contexto posicional y dinámica de mesa (3):** Calle actual (`street` $\in \{0..3\}$), posición relativa normalizada (`position_norm`) y jugadores activos (`active_players`).
 * **Estructura económica y gestión de riesgo (5):** Tamaño del bote (`pot_bb`), costo de igualar (`to_call_bb`), pila efectiva (`stack_bb`), probabilidad implícita del bote (`pot_odds`) y relación pila-bote (`spr`, *Stack-to-Pot Ratio*).
 * **Evaluación combinatoria y proyectos (9):** Rango de carta alta y baja (`high_rank`, `low_rank`), indicadores de pareja y mismo palo (`is_pair`, `is_suited`), conectividad (`gap`), fuerza inicial (`preflop_strength`), jerarquía formada (`hand_category` $\in \{0..8\}$) y detectores de proyectos vivos (`flush_draw`, `straight_draw`).
-* **Inferencia estocástica y ventaja esperada (2):** Probabilidad empírica de victoria mediante simulación Monte Carlo (`mc_equity`) y margen neto sobre *pot odds* (`ev_edge` $= \text{mc\_equity} - \text{pot\_odds}$).
+* **Inferencia estocástica y ventaja esperada (2):** Probabilidad empírica de victoria mediante simulación Monte Carlo (`mc_equity`) y margen neto sobre *pot odds* (`ev_edge = mc_equity - pot_odds`).
 
 ### Aprendizaje Continuo con Control de Regresión
 
