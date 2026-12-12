@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-11-26 21:35:27",
+  "simulated_samples": 7569,
+  "ml_metrics": {
+    "val_accuracy_pct": 56.8,
+    "val_macro_f1": 0.5506,
+    "val_log_loss": 0.9886
+  },
+  "poker_metrics_1v1": {
+    "eval_hands": 600,
+    "winrate_bb100": 81.92,
+    "ci_95_margin_bb100": 182.5,
+    "vpip_pct": 25.7,
+    "pfr_pct": 21.7,
+    "aggression_factor": 2.54,
+    "showdown_win_pct": 55.2,
+    "global_action_pct": {
+      "Fold": 34.4,
+      "Check/Call": 25.3,
+      "Raise (65%)": 26.1,
+      "Overbet (105%)": 14.2
+    },
+    "street_breakdown": {
+      "PREFLOP": {
+        "total_decisions": 1043,
+        "Fold_%": 41.8,
+        "Check_Call_%": 15.0,
+        "Raise_%": 29.1,
+        "Overbet_%": 14.1
+      },
+      "FLOP": {
+        "total_decisions": 104,
+        "Fold_%": 3.8,
+        "Check_Call_%": 76.9,
+        "Raise_%": 10.6,
+        "Overbet_%": 8.7
+      },
+      "TURN": {
+        "total_decisions": 92,
+        "Fold_%": 1.1,
+        "Check_Call_%": 71.7,
+        "Raise_%": 10.9,
+        "Overbet_%": 16.3
+      },
+      "RIVER": {
+        "total_decisions": 50,
+        "Fold_%": 4.0,
+        "Check_Call_%": 48.0,
+        "Raise_%": 24.0,
+        "Overbet_%": 24.0
+      }
+    }
+  },
+  "poker_metrics_3max": {
+    "eval_hands": 600,
+    "winrate_bb100": 279.79,
+    "ci_95_margin_bb100": 173.06,
+    "vpip_pct": 23.3,
+    "pfr_pct": 20.0,
+    "aggression_factor": 2.63,
+    "showdown_win_pct": 66.7,
+    "global_action_pct": {
+      "Fold": 38.6,
+      "Check/Call": 23.7,
+      "Raise (65%)": 24.6,
+      "Overbet (105%)": 13.1
+    },
+    "street_breakdown": {
+      "PREFLOP": {
+        "total_decisions": 978,
+        "Fold_%": 47.1,
+        "Check_Call_%": 13.8,
+        "Raise_%": 26.0,
+        "Overbet_%": 13.1
+      },
+      "FLOP": {
+        "total_decisions": 113,
+        "Fold_%": 4.4,
+        "Check_Call_%": 69.9,
+        "Raise_%": 15.9,
+        "Overbet_%": 9.7
+      },
+      "TURN": {
+        "total_decisions": 83,
+        "Fold_%": 4.8,
+        "Check_Call_%": 68.7,
+        "Raise_%": 18.1,
+        "Overbet_%": 8.4
+      },
+      "RIVER": {
+        "total_decisions": 46,
+        "Fold_%": 2.2,
+        "Check_Call_%": 39.1,
+        "Raise_%": 28.3,
+        "Overbet_%": 30.4
+      }
+    }
+  }
+}
